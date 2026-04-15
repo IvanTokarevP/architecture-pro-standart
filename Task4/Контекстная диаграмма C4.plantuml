@@ -1,0 +1,24 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Контекстная диаграмма - Доступ к ставкам для кол-центров
+
+Person(customer, "Клиент (пожилой)", "Звонит в кол-центр для консультации по ставкам")
+Person(cc_operator, "Сотрудник внутреннего кол-центра", "Консультирует клиента")
+Person(partner_operator, "Сотрудник партнёрского кол-центра", "Консультирует клиента")
+
+System(abs, "АБС (справочник ставок)", "Единый источник ставок")
+System(cc_system, "Система внутреннего кол-центра", "Отображает ставки оператору")
+System(partner_system, "Система партнёрского кол-центра", "Внешняя ИС, забирает файлы по SFTP")
+
+System_Ext(sftp_server, "SFTP-сервер банка", "Хранилище файлов со ставками")
+
+Rel(customer, cc_operator, "Звонит")
+Rel(customer, partner_operator, "Звонит")
+Rel(cc_operator, cc_system, "Смотрит ставки")
+Rel(cc_system, abs, "API / SQL (чтение ставок)")
+Rel(abs, sftp_server, "Экспорт файлов (периодически)")
+Rel(sftp_server, partner_system, "SFTP pull")
+Rel(partner_operator, partner_system, "Смотрит ставки")
+
+@enduml

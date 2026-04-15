@@ -1,0 +1,22 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Диаграмма компонентов - Доступ к ставкам для кол-центров
+
+System_Boundary(bank, "Банк") {
+    Container(abs_db, "БД АБС (Oracle/MS SQL)", "Хранит справочник ставок (замена XLS)")
+    Container(rate_api, "API ставок (REST)", "Для внутренних систем (кол-центр, ИБ)")
+    Container(rate_export, "Сервис экспорта ставок", "Формирует файлы по расписанию")
+    Container(sftp, "SFTP-сервер", "Внешний доступ для партнёра")
+    Container(cc_ui, "UI кол-центра", "Отображение ставок операторам")
+}
+
+System_Ext(partner_cc, "Система партнёрского кол-центра")
+
+Rel(cc_ui, rate_api, "GET /rates", "HTTPS")
+Rel(rate_api, abs_db, "SELECT", "синхронно с кэшем")
+Rel(rate_export, abs_db, "SELECT (реплика или инкремент)", "периодически")
+Rel(rate_export, sftp, "запись файла (CSV/JSON)")
+Rel(sftp, partner_cc, "SFTP pull")
+
+@enduml

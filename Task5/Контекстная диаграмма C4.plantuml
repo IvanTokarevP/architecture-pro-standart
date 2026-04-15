@@ -1,0 +1,32 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Контекстная диаграмма - Онлайн-подача заявки на кредит (после MVP)
+
+Person(new_client, "Новый клиент (сайт)", "Подаёт заявку с телефоном или паспортом")
+Person(existing_client, "Клиент (интернет-банк)", "Авторизованный, видит предодобренные предложения")
+Person(branch_officer, "Сотрудник отделения", "Продолжает работу с заявкой клиента")
+Person(back_officer, "Сотрудник бэк-офиса", "Обрабатывает заявки в АБС")
+
+System(web_site, "Сайт банка", "Анкета для кредита")
+System(ib, "Интернет-банк", "Предодобренные предложения, подача заявки")
+System(credit_conveyor, "Кредитный конвейер", "Маршрутизация и обработка заявок")
+System(scoring, "Система скоринга", "Расчёт кредитного рейтинга (БКИ)")
+System(abs, "АБС (ядро)", "Учёт кредитов, пакетный импорт заявок")
+System(sms_core, "Ядро СМС", "Отправка кодов и уведомлений")
+
+Rel(new_client, web_site, "Заполняет анкету", "HTTPS")
+Rel(web_site, credit_conveyor, "Передаёт заявку (пакетно или синхронно при паспорте)")
+Rel(web_site, scoring, "Запрос скоринга (при паспорте)", "синхронно")
+Rel(existing_client, ib, "Подаёт заявку", "HTTPS")
+Rel(ib, sms_core, "Запрос кода подтверждения")
+Rel(ib, credit_conveyor, "Передаёт заявку (ускоренный канал)", "очередь/API")
+Rel(credit_conveyor, scoring, "Упрощённый скоринг для предодобренных")
+Rel(credit_conveyor, abs, "Пакетный импорт заявок (раз в сутки)")
+Rel(credit_conveyor, abs, "Отдельный канал для ускоренных заявок", "асинхронно")
+Rel(branch_officer, credit_conveyor, "Ищет заявку клиента")
+Rel(branch_officer, abs, "Подаёт заявку в АБС (если новая)")
+Rel(back_officer, abs, "Обрабатывает")
+Rel(abs, sms_core, "Уведомления об изменении статуса")
+
+@enduml

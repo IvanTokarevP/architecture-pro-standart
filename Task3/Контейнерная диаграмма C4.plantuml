@@ -1,0 +1,41 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Диаграмма контейнеров - Открытие депозитов MVP
+
+Person(client, "Клиент (интернет-банк)")
+
+System_Boundary(ib_boundary, "Интернет-банк") {
+    Container(ib_ui, "Web-приложение ИБ", "React / Vue", "UI с персонализацией")
+    Container(ib_gateway, "API Gateway", "Kong / Nginx", "Маршрутизация, TLS, rate limiting")
+    Container(ib_backend, "Бэкенд ИБ", "Java / .NET", "Бизнес-логика, stateless")
+    Container(ib_cache, "Кэш", "Redis", "Персонализированные ставки, справочники")
+}
+
+System_Boundary(abs_boundary, "АБС (монолит)") {
+    Container(abs_db, "Основная БД АБС", "Oracle / MS SQL", "Вертикальное масштабирование")
+    Container(abs_deposit, "Модуль депозитов", "PL/SQL + Java", "Подтверждение, открытие")
+    Container(abs_rate, "Справочник ставок", "таблицы в АБС", "Замена XLS")
+}
+
+System_Ext(sms, "Ядро СМС", "Внешняя система")
+System_Ext(cc, "Система кол-центра", "Внутренняя")
+System_Ext(queue, "Очередь сообщений", "RabbitMQ / NATS", "Не Kafka из-за несовместимости")
+
+Rel(client, ib_ui, "HTTPS")
+Rel(ib_ui, ib_gateway, "API calls")
+Rel(ib_gateway, ib_backend, "gRPC / REST")
+Rel(ib_backend, ib_cache, "GET / PUT")
+Rel(ib_backend, queue, "PUT (заявка)")
+Rel(queue, abs_deposit, "CONSUME (асинхронно)")
+
+Rel(ib_backend, sms, "Запрос кода подтверждения")
+Rel(abs_deposit, sms, "Уведомление об открытии")
+
+Rel(abs_deposit, abs_db, "RW")
+Rel(abs_rate, abs_db, "RW")
+Rel(ib_backend, abs_rate, "Чтение ставок (через кэш или реплику)")
+
+Rel(cc, queue, "Чтение заявок с сайта")
+
+@enduml

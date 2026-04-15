@@ -1,0 +1,94 @@
+<mxfile host="Electron" modified="2026-04-10T11:14:08.321Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.4.8 Chrome/124.0.6367.207 Electron/30.0.6 Safari/537.36" etag="3zoI80VMpbF71y6CaUZT" version="24.4.8" type="device">
+  <diagram name="IT Landscape (credit detailed)" id="FPbzBPw7uM5ZXhdez_oF">
+    <mxGraphModel dx="3033" dy="2529" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-107" value="Кол-центр" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#18141D;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-175" y="-925" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-108" value="Отделение (фронт)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#18141D;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-175" y="-795" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-109" value="Бэк-офис (депозиты)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#18141D;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-175" y="-665" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-110" value="Отдел кредитования" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#18141D;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-175" y="-535" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-111" value="АБС" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#18141D;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="135" y="-755" width="100" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-112" value="CRM кол-центра" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#18141D;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="135" y="-940" width="100" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-113" value="Кредитный конвейер" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#18141D;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="125" y="-455" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-114" value="Система скоринга" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#18141D;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="395" y="-455" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-115" value="Бюро кредитных историй (БКИ)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#18141D;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="395" y="-295" width="120" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-116" value="Excel (файлы ставок)" style="shape=document;whiteSpace=wrap;html=1;fillColor=#18141D;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="-480" y="-644" width="100" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-117" value="СМС-шлюз" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#18141D;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="435" y="-725" width="100" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-118" value="заведение обращения" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-112" target="TxqTfavnbHBQLFpF1VLY-111">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-119" value="ввод данных" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;dashed=1;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-107" target="TxqTfavnbHBQLFpF1VLY-112">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-120" value="команда на отправку СМС" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;entryX=0.25;entryY=0.25;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-111" target="TxqTfavnbHBQLFpF1VLY-117">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-121" value="создание заявки / депозита" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-108" target="TxqTfavnbHBQLFpF1VLY-111">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-122" value="расчёт ставки, обновление" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-109" target="TxqTfavnbHBQLFpF1VLY-111">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-123" value="чтение/запись ставок" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;startArrow=classic;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-109" target="TxqTfavnbHBQLFpF1VLY-116">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-124" value="данные риска (почта/файл)" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;dashed=1;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-110" target="TxqTfavnbHBQLFpF1VLY-116">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-125" value="выгрузка заявок (БД, раз в сутки)" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-111" target="TxqTfavnbHBQLFpF1VLY-113">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-126" value="статус решения (раз в сутки)" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-113" target="TxqTfavnbHBQLFpF1VLY-111">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-127" value="запрос скоринга (API)" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-113" target="TxqTfavnbHBQLFpF1VLY-114">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-128" value="запрос кредитной истории (API онлайн)" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-114" target="TxqTfavnbHBQLFpF1VLY-115">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-129" value="рассмотрение заявки" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;dashed=1;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-110" target="TxqTfavnbHBQLFpF1VLY-113">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-130" value="запрос ставки (почта, Excel)" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;dashed=1;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-108" target="TxqTfavnbHBQLFpF1VLY-109">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-131" value="запрос риска по клиенту (почта)" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;dashed=1;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-109" target="TxqTfavnbHBQLFpF1VLY-110">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-132" value="чтение риска из АБС" style="endArrow=classic;html=1;strokeColor=#F0F0F0;fontColor=#F0F0F0;fontSize=10;" edge="1" parent="1" source="TxqTfavnbHBQLFpF1VLY-110" target="TxqTfavnbHBQLFpF1VLY-111">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-133" value="Ставка рефинансирования ЦБ → Excel (ежедневно по почте)" style="text;html=1;strokeColor=none;fillColor=#18141D;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#F0F0F0;fontSize=10;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="-550" y="-685" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="TxqTfavnbHBQLFpF1VLY-134" value="Кредитный процесс: заявка → АБС → (раз в сутки) → Кредитный конвейер → скоринг (API) → БКИ (онлайн) → решение → АБС → зачисление" style="text;html=1;strokeColor=#F0F0F0;fillColor=#18141D;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#F0F0F0;fontSize=11;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="-120" y="-260" width="500" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
