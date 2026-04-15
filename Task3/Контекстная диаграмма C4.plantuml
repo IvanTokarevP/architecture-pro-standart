@@ -1,0 +1,35 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Контекстная диаграмма - Открытие депозитов (MVP)
+
+Person(new_client, "Новый клиент (сайт)", "Подаёт заявку без авторизации")
+Person(existing_client, "Клиент (интернет-банк)", "Авторизованный клиент")
+Person(cc_manager, "Менеджер кол-центра", "Обрабатывает заявки с сайта")
+Person(bo_manager, "Менеджер бэк-офиса", "Подтверждает депозиты в АБС")
+Person(branch_manager, "Менеджер отделения", "Идентифицирует клиента")
+
+System(web_site, "Сайт банка", "Показывает ставки, собирает ФИО/телефон")
+System(ib, "Интернет-банк", "Персонализированные ставки, подача заявки с СМС")
+System(abs, "АБС (ядро)", "Учёт депозитов, управление ставками, подтверждение")
+System(cc_system, "Система кол-центра", "Отображение заявок с сайта")
+System(sms_core, "Ядро СМС", "Отправка кодов и уведомлений")
+System(rate_mgmt, "Система управления ставками", "Единый источник ставок (замена XLS)")
+
+Rel(new_client, web_site, "Оставляет заявку", "HTTPS")
+Rel(web_site, cc_system, "Передаёт заявку", "очередь / API")
+Rel(cc_manager, cc_system, "Просматривает заявку")
+Rel(cc_manager, new_client, "Звонит")
+
+Rel(existing_client, ib, "Подаёт заявку", "HTTPS")
+Rel(ib, sms_core, "Запрос на СМС-код")
+Rel(ib, rate_mgmt, "Получение персонализированных ставок")
+Rel(ib, abs, "Передача заявки", "асинхронно, через очередь")
+
+Rel(bo_manager, abs, "Подтверждает условия")
+Rel(abs, sms_core, "Отправка уведомлений об открытии")
+Rel(rate_mgmt, abs, "Импорт/синхронизация ставок")
+
+Rel(branch_manager, abs, "Идентификация клиента")
+
+@enduml

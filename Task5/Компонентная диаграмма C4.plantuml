@@ -1,0 +1,32 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Диаграмма компонентов - Кредитный конвейер и интеграции
+
+System_Boundary(cc_boundary, "Кредитный конвейер (горизонтально масштабируемый)") {
+    Component(cc_api, "API конвейера", "REST", "Приём заявок из ИБ и сайта")
+    Component(cc_engine, "Движок обработки", "Java", "Маршрутизация, статусы")
+    Component(cc_adapter_abs, "Адаптер к АБС", "пакетная выгрузка", "Раз в сутки")
+    Component(cc_adapter_fast, "Адаптер ускоренных заявок", "очередь RabbitMQ", "Для заявок из ИБ")
+    Component(cc_scoring_client, "Клиент скоринга", "синхронный вызов", "Только при паспорте")
+}
+
+System_Ext(ib, "Интернет-банк")
+System_Ext(web, "Сайт")
+System_Ext(scoring, "Система скоринга")
+System_Ext(abs, "АБС")
+System_Ext(sms, "Ядро СМС")
+
+Rel(ib, cc_adapter_fast, "PUT (заявка с предодобрением)", "через очередь")
+Rel(web, cc_api, "POST (заявка с паспортом)", "синхронно")
+Rel(web, cc_api, "POST (заявка без паспорта)", "пакетно")
+Rel(cc_api, cc_engine, "вызов")
+Rel(cc_engine, cc_scoring_client, "запрос скоринга")
+Rel(cc_scoring_client, scoring, "REST")
+Rel(cc_engine, cc_adapter_fast, "заявки из ИБ")
+Rel(cc_adapter_fast, abs, "асинхронная запись", "через очередь (не нагружает АБС)")
+Rel(cc_engine, cc_adapter_abs, "заявки с сайта (без паспорта)")
+Rel(cc_adapter_abs, abs, "пакетная выгрузка раз в сутки")
+Rel(abs, sms, "уведомления")
+
+@enduml
